@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Salón Canino | Peluquería Canina en Elche</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#222}
+:root{--pink:#e91e8c;--pink-dark:#c4166f;--pink-light:#f48cbf;--dark:#1a0a12;--soft:#fff5fa}
+
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);padding:14px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(233,30,140,0.15);box-shadow:0 2px 20px rgba(233,30,140,0.08)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{font-size:26px}
+.nav-logo-text{color:#333;font-size:1.1rem;font-weight:800;letter-spacing:0.5px}
+.nav-logo-text span{color:var(--pink)}
+.nav-cta{background:var(--pink);color:#fff;padding:10px 22px;border-radius:25px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.3s}
+.nav-cta:hover{background:var(--pink-dark);transform:translateY(-1px)}
+
+.hero{min-height:100vh;background:linear-gradient(135deg,#fce4f3 0%,#fff0fa 50%,#fde8f5 100%);display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(233,30,140,0.1) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'🐾';position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:18rem;opacity:0.08;line-height:1}
+.hero-content{max-width:620px;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(233,30,140,0.1);border:1px solid rgba(233,30,140,0.3);color:var(--pink);padding:7px 18px;border-radius:20px;font-size:0.8rem;margin-bottom:28px;font-weight:600;letter-spacing:1px}
+.hero h1{font-size:3.1rem;color:#222;font-weight:800;line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:var(--pink)}
+.hero p{color:#666;font-size:1.1rem;line-height:1.7;margin-bottom:36px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px}
+.btn-pink{background:var(--pink);color:#fff;padding:15px 34px;border-radius:30px;text-decoration:none;font-weight:700;font-size:0.95rem;transition:all 0.3s;box-shadow:0 4px 20px rgba(233,30,140,0.3)}
+.btn-pink:hover{background:var(--pink-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(233,30,140,0.4)}
+.btn-outline{background:transparent;color:var(--pink);padding:15px 34px;border-radius:30px;text-decoration:none;font-weight:600;font-size:0.95rem;border:2px solid rgba(233,30,140,0.35);transition:all 0.3s}
+.btn-outline:hover{background:rgba(233,30,140,0.08);border-color:var(--pink)}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--pink)}
+.stat-label{color:#999;font-size:0.8rem;margin-top:4px}
+
+section{padding:80px 40px}
+.section-label{text-align:center;color:var(--pink);font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:2.2rem;font-weight:800;text-align:center;margin-bottom:12px;color:#222}
+.section-title-light{font-size:2.2rem;font-weight:800;text-align:center;margin-bottom:12px;color:#fff}
+.section-sub{text-align:center;color:#777;font-size:1rem;max-width:580px;margin:0 auto 50px;line-height:1.6}
+.pink-line{width:60px;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink-light));margin:0 auto 20px;border-radius:2px}
+
+.servicios{background:var(--soft)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.service-card{background:#fff;border-radius:20px;padding:36px 28px;text-align:center;transition:all 0.3s;border:1px solid rgba(233,30,140,0.08);box-shadow:0 4px 20px rgba(233,30,140,0.05)}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(233,30,140,0.15);border-color:rgba(233,30,140,0.2)}
+.service-icon{font-size:2.8rem;margin-bottom:16px}
+.service-card h3{font-size:1rem;color:#222;font-weight:700;margin-bottom:8px}
+.service-card p{color:#888;font-size:0.88rem;line-height:1.5}
+
+.porque{background:linear-gradient(135deg,#c4166f,#e91e8c,#f06292)}
+.porque-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.porque-item{background:rgba(255,255,255,0.12);border-radius:16px;padding:32px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s}
+.porque-item:hover{background:rgba(255,255,255,0.2);transform:translateY(-3px)}
+.porque-icon{font-size:2.2rem;margin-bottom:14px}
+.porque-item h3{color:#fff;font-size:1rem;font-weight:700;margin-bottom:8px}
+.porque-item p{color:rgba(255,255,255,0.8);font-size:0.9rem;line-height:1.5}
+
+.resenas{background:#fff}
+.resenas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.resena-card{background:var(--soft);border-radius:20px;padding:30px;transition:all 0.3s;border:1px solid rgba(233,30,140,0.08)}
+.resena-card:hover{box-shadow:0 12px 40px rgba(233,30,140,0.12);transform:translateY(-3px)}
+.resena-stars{color:#f9a825;font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.resena-text{color:#444;line-height:1.7;font-style:italic;margin-bottom:18px;font-size:0.95rem}
+.resena-author{display:flex;align-items:center;gap:12px}
+.resena-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#f48cbf);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:0.9rem}
+.resena-name{font-weight:700;color:#222;font-size:0.9rem}
+.resena-via{color:#bbb;font-size:0.78rem;margin-top:2px}
+.resena-badge{background:rgba(233,30,140,0.1);color:var(--pink);padding:4px 12px;border-radius:12px;font-size:0.75rem;font-weight:700;margin-left:auto}
+
+.info-section{background:var(--soft)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto}
+@media(max-width:768px){.info-grid{grid-template-columns:1fr}}
+.horario-card{background:#fff;border-radius:20px;padding:36px;box-shadow:0 4px 20px rgba(233,30,140,0.07)}
+.horario-card h3{font-size:1rem;color:#222;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.horario-card h3 span{color:var(--pink);font-size:1.4rem}
+.horario-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #fce4f3}
+.horario-item:last-child{border-bottom:none}
+.horario-day{color:#555;font-weight:500;font-size:0.9rem}
+.horario-time{color:var(--pink);font-weight:700;font-size:0.9rem}
+.horario-closed{color:#ccc;font-weight:500;font-size:0.9rem}
+.contact-info{margin-top:28px;padding-top:28px;border-top:1px solid #fce4f3}
+.contact-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.contact-icon{font-size:1.2rem;width:32px;text-align:center}
+.contact-text{color:#555;font-size:0.9rem}
+.map-container{border-radius:20px;overflow:hidden;height:450px;box-shadow:0 4px 20px rgba(233,30,140,0.1)}
+.map-container iframe{width:100%;height:100%;border:none}
+
+.cta-final{background:linear-gradient(135deg,#fce4f3,#fff0fa);text-align:center;padding:90px 40px}
+.cta-final h2{font-size:2.5rem;color:#222;font-weight:800;margin-bottom:16px}
+.cta-final p{color:#777;font-size:1rem;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-final-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-pink-lg{background:var(--pink);color:#fff;padding:17px 40px;border-radius:30px;text-decoration:none;font-weight:700;font-size:1rem;transition:all 0.3s;box-shadow:0 4px 20px rgba(233,30,140,0.3)}
+.btn-pink-lg:hover{background:var(--pink-dark);transform:translateY(-2px)}
+.btn-outline-pink{background:transparent;color:var(--pink);padding:17px 40px;border-radius:30px;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid rgba(233,30,140,0.35);transition:all 0.3s}
+.btn-outline-pink:hover{background:rgba(233,30,140,0.08);border-color:var(--pink)}
+
+footer{background:#fff;color:#aaa;text-align:center;padding:28px 40px;font-size:0.85rem;border-top:1px solid #fce4f3}
+footer strong{color:var(--pink)}
+footer a{color:var(--pink);text-decoration:none}
+
+.whatsapp-btn{position:fixed;bottom:28px;right:28px;z-index:9999;background:#25d366;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:all 0.3s;animation:pulse 2s infinite}
+.whatsapp-btn:hover{transform:scale(1.15)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+@media(max-width:768px){.hero h1{font-size:2rem}.hero::after{display:none}section{padding:60px 20px}nav{padding:12px 20px}.hero{padding:100px 20px 60px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-icon">🐾</span>
+    <span class="nav-logo-text">El Salón <span>Canino</span></span>
+  </a>
+  <a href="tel:639960112" class="nav-cta">📞 Pedir cita</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌸 Peluquería canina de confianza en Elche</div>
+    <h1>Tu perrito merece<br>verse <span>increíble</span></h1>
+    <p>El Salón Canino — cuidado profesional para tu mascota con todo el amor que se merece. Corte, baño, cepillado y mucho mimo en Elche.</p>
+    <div class="hero-btns">
+      <a href="tel:639960112" class="btn-pink">📞 Pedir cita — 639 96 01 12</a>
+      <a href="#servicios" class="btn-outline">Ver servicios ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Valoración Google</div></div>
+      <div class="stat"><div class="stat-num">205+</div><div class="stat-label">Reseñas</div></div>
+      <div class="stat"><div class="stat-num">18:30</div><div class="stat-label">Abiertos hasta las</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="section-label">Nuestros servicios</div>
+  <h2 class="section-title">¿Qué hacemos por tu mascota?</h2>
+  <div class="pink-line"></div>
+  <p class="section-sub">Desde el corte más básico hasta el tratamiento más completo. Todo con productos de calidad y máximo cuidado.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">✂️</div><h3>Corte a Medida</h3><p>Cortes según la raza, estilo y gusto del dueño. Cada perro es único y lo tratamos así.</p></div>
+    <div class="service-card"><div class="service-icon">🛁</div><h3>Baño y Secado</h3><p>Baño con productos específicos para cada tipo de pelo. Secado con secador profesional.</p></div>
+    <div class="service-card"><div class="service-icon">🪮</div><h3>Cepillado y Deslanado</h3><p>Eliminamos el pelo muerto y los enredos para que el pelaje quede brillante y sano.</p></div>
+    <div class="service-card"><div class="service-icon">💅</div><h3>Corte de Uñas</h3><p>Limamos y cortamos las uñas con cuidado para que tu mascota esté cómoda al caminar.</p></div>
+    <div class="service-card"><div class="service-icon">👂</div><h3>Limpieza de Oídos</h3><p>Limpieza suave de los conductos auditivos para prevenir infecciones y mantener la higiene.</p></div>
+    <div class="service-card"><div class="service-icon">🎀</div><h3>Aromaterapia y Acabados</h3><p>Colonia especial para mascotas, lazos y acabados finales para que salga guapísimo.</p></div>
+  </div>
+</section>
+
+<section class="porque">
+  <h2 class="section-title-light">¿Por qué elegirnos?</h2>
+  <div class="pink-line" style="background:rgba(255,255,255,0.5);margin-bottom:40px"></div>
+  <div class="porque-grid">
+    <div class="porque-item"><div class="porque-icon">❤️</div><h3>Amor por los animales</h3><p>Tratamos a cada mascota con la misma dedicación y cariño que si fuera la nuestra.</p></div>
+    <div class="porque-item"><div class="porque-icon">🌟</div><h3>4.9 estrellas en Google</h3><p>Más de 205 familias nos han calificado con casi la puntuación máxima. ¡La mejor valoración!</p></div>
+    <div class="porque-item"><div class="porque-icon">🔬</div><h3>Productos de Calidad</h3><p>Solo usamos productos específicos para mascotas, seguros y adaptados a cada tipo de pelo.</p></div>
+    <div class="porque-item"><div class="porque-icon">📅</div><h3>Cita Flexible</h3><p>Abiertos de lunes a sábado con horario amplio. Llama y te buscamos el hueco que mejor te venga.</p></div>
+  </div>
+</section>
+
+<section class="resenas">
+  <div class="section-label">Familias felices</div>
+  <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+  <div class="pink-line"></div>
+  <p class="section-sub">Más de 205 valoraciones de 5 estrellas en Google. Mira lo que cuentan:</p>
+  <div class="resenas-grid">
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Un trato espectacular a los perritos y muy buena profesionalidad. Mi perro sale siempre precioso y muy tranquilo. ¡100% recomendable!"</p>
+      <div class="resena-author"><div class="resena-avatar">L</div><div><div class="resena-name">Laura T.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">Verificado</span></div>
+    </div>
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Excelente profesional, muy buen servicio. Lo recomiendo 100%. Mi perrita sale siempre perfecta y huele genial. Ya no voy a ningún otro sitio."</p>
+      <div class="resena-author"><div class="resena-avatar">M</div><div><div class="resena-name">María S.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">Verificado</span></div>
+    </div>
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"El mejor salón canino de Elche sin duda. Profesionales, cariñosos y muy atentos. Mi perro entra contento y sale guapísimo. Clientes para siempre."</p>
+      <div class="resena-author"><div class="resena-avatar">C</div><div><div class="resena-name">Carlos R.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">Verificado</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px"><a href="https://maps.google.com" target="_blank" style="color:var(--pink);font-weight:700;text-decoration:none;font-size:0.9rem;">Ver las 205 reseñas en Google Maps →</a></div>
+</section>
+
+<section class="info-section">
+  <div class="section-label">Visítanos</div>
+  <h2 class="section-title">Estamos en Elche</h2>
+  <div class="pink-line"></div>
+  <p class="section-sub">Cerca de ti, con aparcamiento fácil. ¡Te esperamos!</p>
+  <div class="info-grid">
+    <div class="horario-card">
+      <h3><span>🕐</span> Horario de apertura</h3>
+      <div class="horario-item"><span class="horario-day">Lunes</span><span class="horario-time">9:30 – 18:30</span></div>
+      <div class="horario-item"><span class="horario-day">Martes</span><span class="horario-time">9:30 – 18:30</span></div>
+      <div class="horario-item"><span class="horario-day">Miércoles</span><span class="horario-time">9:30 – 18:30</span></div>
+      <div class="horario-item"><span class="horario-day">Jueves</span><span class="horario-time">9:30 – 18:30</span></div>
+      <div class="horario-item"><span class="horario-day">Viernes</span><span class="horario-time">9:30 – 18:30</span></div>
+      <div class="horario-item"><span class="horario-day">Sábado</span><span class="horario-time">9:30 – 14:00</span></div>
+      <div class="horario-item"><span class="horario-day">Domingo</span><span class="horario-closed">Cerrado</span></div>
+      <div class="contact-info">
+        <div class="contact-item"><span class="contact-icon">📍</span><span class="contact-text">C. Hilarión Eslava, 43, 03204 Elche (Alicante)</span></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><span class="contact-text"><a href="tel:639960112" style="color:var(--pink);font-weight:700;text-decoration:none;">639 96 01 12</a></span></div>
+        <div class="contact-item"><span class="contact-icon">💬</span><span class="contact-text"><a href="https://wa.me/34639960112" style="color:var(--pink);font-weight:700;text-decoration:none;">WhatsApp directo</a></span></div>
+      </div>
+    </div>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.6!2d-0.7051!3d38.2614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd63b6efe11f213f%3A0x73cf186bb7258d1d!2sEl%20Sal%C3%B3n%20Canino!5e0!3m2!1ses!2ses!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="section-label">¿Listo para el cambio?</div>
+  <h2>Pide cita para tu peludito 🐾</h2>
+  <p>Llámanos o escríbenos por WhatsApp. Encontramos el horario que mejor se adapte a ti y a tu mascota.</p>
+  <div class="cta-final-btns">
+    <a href="tel:639960112" class="btn-pink-lg">📞 Llamar — 639 96 01 12</a>
+    <a href="https://wa.me/34639960112" class="btn-outline-pink">💬 WhatsApp</a>
+  </div>
+</section>
+
+<footer><p>&copy; 2024 <strong>El Salón Canino</strong> · C. Hilarión Eslava, 43 · Elche · <a href="tel:639960112">639 96 01 12</a></p></footer>
+
+<a href="https://wa.me/34639960112" class="whatsapp-btn" target="_blank" title="WhatsApp">💬</a>
+
+</body>
+</html>
